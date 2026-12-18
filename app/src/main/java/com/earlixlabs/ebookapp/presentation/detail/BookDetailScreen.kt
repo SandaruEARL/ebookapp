@@ -1,5 +1,11 @@
 package com.earlixlabs.ebookapp.presentation.detail
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +25,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -41,8 +48,10 @@ import com.earlixlabs.ebookapp.EbooksApp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BookDetailScreen(onBack: () -> Unit) {
+fun BookDetailScreen(onBack: () -> Unit, onRead: (Long) -> Unit) {
     val app = LocalContext.current.applicationContext as EbooksApp
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val vm: BookDetailViewModel = viewModel(
         factory = viewModelFactory {
             initializer { BookDetailViewModel(app.container.getBook, createSavedStateHandle()) }
@@ -99,6 +108,25 @@ fun BookDetailScreen(onBack: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     AssistChip(onClick = {}, label = { Text(book.language.uppercase()) })
+                    Button(
+                        onClick = { onRead(book.id) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text("Read") }
+                    OutlinedButton(
+                        onClick = {
+                            scope.launch {
+                                try {
+                                    val url = app.container.api.getDownload(book.id).url
+                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                                } catch (e: ActivityNotFoundException) {
+                                    Toast.makeText(context, "No app can open this link", Toast.LENGTH_LONG).show()
+                                } catch (e: Exception) {
+                                    Toast.makeText(context, "Download not available", Toast.LENGTH_LONG).show()
+                                }
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text("Download EPUB") }
                     Text(
                         book.description?.takeIf { it.isNotBlank() } ?: "No description available.",
                         style = MaterialTheme.typography.bodyLarge,

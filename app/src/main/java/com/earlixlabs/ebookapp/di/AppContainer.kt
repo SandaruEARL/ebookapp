@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit
 /** Manual dependency container (no DI framework needed for this size). */
 class AppContainer {
 
-    private val client: OkHttpClient by lazy {
+    val client: OkHttpClient by lazy {
         OkHttpClient.Builder()
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
@@ -27,7 +27,7 @@ class AppContainer {
             .build()
     }
 
-    private val api: BooksApi by lazy {
+    val api: BooksApi by lazy {
         Retrofit.Builder()
             .baseUrl(BuildConfig.BASE_URL)
             .client(client)

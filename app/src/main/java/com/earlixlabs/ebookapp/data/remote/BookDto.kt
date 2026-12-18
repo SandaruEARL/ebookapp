@@ -22,3 +22,5 @@ data class BookPageDto(
 fun BookDto.toDomain() = Book(id, title, author, language, description, coverUrl)
 
 fun BookPageDto.toDomain() = BookPage(items.map { it.toDomain() }, page, size, totalItems)
+
+data class DownloadDto(val url: String)

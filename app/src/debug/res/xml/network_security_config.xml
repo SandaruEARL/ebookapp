@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DEBUG builds only: allows http:// to your PC over the hotspot.
+     Same file name as src/main, so it overrides it for debug. Release stays HTTPS-only. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/ssl_com_tls_rsa_root_2022" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

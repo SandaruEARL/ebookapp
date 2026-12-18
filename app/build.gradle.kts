@@ -1,7 +1,16 @@
+import java.util.Properties
+
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) load(f.inputStream())
+}
+val backendHost: String = localProps.getProperty("backend.host", "10.0.2.2")
 
 android {
     namespace = "com.earlixlabs.ebookapp"
@@ -20,7 +29,7 @@ android {
     buildTypes {
         debug {
             // Emulator -> host PC. On a real phone use your PC's LAN IP, e.g. "http://192.168.1.10:8080/"
-            buildConfigField("String", "BASE_URL", "\"http://192.168.43.100:8080/\"")
+            buildConfigField("String", "BASE_URL", "\"http://$backendHost:8080/\"")
         }
         release {
             isMinifyEnabled = false
@@ -28,7 +37,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "BASE_URL", "\"http://192.168.43.100:8080/\"")
+            buildConfigField("String", "BASE_URL", "\"http://$backendHost:8080/\"")
         }
     }
 

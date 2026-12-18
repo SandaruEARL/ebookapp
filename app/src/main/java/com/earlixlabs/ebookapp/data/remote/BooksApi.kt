@@ -14,4 +14,7 @@ interface BooksApi {
 
     @GET("api/v1/books/{id}")
     suspend fun getBook(@Path("id") id: Long): BookDto
+
+    @GET("api/v1/books/{id}/download")
+    suspend fun getDownload(@Path("id") id: Long): DownloadDto
 }
