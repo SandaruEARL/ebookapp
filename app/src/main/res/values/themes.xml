@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Ebookapp" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- White window behind the first frame, so there is no coloured flash on start. -->
+    <style name="Theme.Ebookapp" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/white</item>
+        <item name="android:colorBackground">@color/white</item>
+    </style>
 </resources>
